@@ -1,0 +1,46 @@
+name: tarif_onerici_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0' # Sürüm aralığını biraz genişlettim, hata riskini azaltır.
+
+dependencies:
+  flutter:
+    sdk: flutter
+    
+  # API çağrıları için
+  dio: ^5.0.0 
+  # Görsel bellekleme
+  cached_network_image: ^3.3.0 
+  # Durum yönetimi
+  provider: ^6.1.1 
+  # Yerel veri saklama
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  translator: ^1.0.0
+  image_picker: ^1.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Hive için kod üretici
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.8
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1 
+
+flutter:
+  uses-material-design: true
+  
+  # Resim dosyasını buraya tanıtıyoruz
+  assets:
+    - assets/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/app_icon.png"
+  min_sdk_android: 21
