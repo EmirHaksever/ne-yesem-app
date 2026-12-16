@@ -1,30 +1,36 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:tarif_onerici_app/main.dart';
+import 'package:tarif_onerici_app/models/recipe.dart';
+import 'package:tarif_onerici_app/providers/material_provider.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Trims ingredients and skips duplicates without notifying twice', () {
+    final ingredients = MaterialProvider();
+    addTearDown(ingredients.dispose);
+    var changes = 0;
+    ingredients.addListener(() => changes++);
+    ingredients.addMaterial('  Domates ');
+    ingredients.addMaterial('domates');
+    expect(ingredients.selectedMaterials.single.name, 'Domates');
+    expect(changes, 1);
+    ingredients.removeMaterial(ingredients.selectedMaterials.single);
+    expect(ingredients.selectedMaterials, isEmpty);
+    expect(changes, 2);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('Maps TheMealDB search fields into a recipe', () {
+    final recipe = Recipe.fromJson({
+      'idMeal': '42',
+      'strMeal': 'Mercimek',
+      'strMealThumb': 'soup.jpg',
+    });
+    expect(recipe.id, '42');
+    expect(recipe.name, 'Mercimek');
+    expect(recipe.imageUrl, 'soup.jpg');
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('Keeps a recipe displayable when optional data is missing', () {
+    final recipe = Recipe.fromJson({'idMeal': '42'});
+    expect(recipe.name, 'İsimsiz');
+    expect(recipe.imageUrl, isEmpty);
   });
 }

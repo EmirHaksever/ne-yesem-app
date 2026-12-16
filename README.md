@@ -1,16 +1,30 @@
-# tarif_onerici_app
+# Ne Yesem?
 
-A new Flutter project.
+[English](README.en.md)
 
-## Getting Started
+Eldeki malzemelerle yapılabilecek yemekleri bulmaya yönelik Flutter uygulaması. Tarif araması TheMealDB verilerini kullanır. Kullanıcılar favorilerini, alışveriş listelerini ve kendi tariflerini cihazda saklayabilir.
 
-This project is a starting point for a Flutter application.
+[Uygulamayı portföyde incele](https://emirhaksever.com/projeler/ne-yesem-flutter-tarif-uygulamasi) · [Ekran görüntüleri](https://emirhaksever.com/projeler/ne-yesem-flutter-tarif-uygulamasi#ekranlar)
 
-A few resources to get you started if this is your first Flutter project:
+<p align="center">
+  <img src="docs/screens/neyesem-ana.jpg" width="32%" alt="neyesem ana">
+  <img src="docs/screens/neyesem-alisveris.jpg" width="32%" alt="neyesem alisveris">
+</p>
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Nasıl çalışıyor?
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- [Tarif servisi](lib/services/recipe_service.dart) TheMealDB’den veri alır. Arama ilk malzemeyi temel alır.
+- [Provider sınıfları](lib/providers) favoriler, alışveriş listesi ve kişisel tariflerin durumunu yönetir.
+- [Uygulama başlangıcında](lib/main.dart) favoriler, alışveriş listesi ve kişisel tarifler için üç ayrı Hive kutusu açılır.
+
+## Çalıştırma
+
+Flutter SDK kurulu bir ortamda, proje dizininde aşağıdaki komutları çalıştırın.
+
+```sh
+flutter pub get
+flutter test
+flutter run
+```
+
+Yeni tarif aramak için internet bağlantısı gerekir. Kişisel tarifler cihazda saklanır.
